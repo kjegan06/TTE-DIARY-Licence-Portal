@@ -21,7 +21,7 @@
 
       <div class="workspace-chip">
         <span class="status-dot"></span>
-        <span>Browser demo workspace</span>
+        <span>Browser-local workspace</span>
       </div>
 
       <nav class="nav-list">
@@ -42,7 +42,7 @@
           <p>Records are stored in this browser only. No secure login or backend enforcement is included.</p>
           <button class="text-button" id="securityNotesBtn" type="button">Read security notes <span>→</span></button>
         </div>
-        <div class="sidebar-footer">TTE DIARY <span>·</span> v1.0 demo</div>
+        <div class="sidebar-footer">TTE DIARY <span>·</span> v1.0 static</div>
       </div>
     </aside>
 
@@ -166,7 +166,7 @@
             </div>
           </div>
           <div class="table-panel panel">
-            <div class="table-meta"><span id="resultCount">0 records</span><span class="table-meta-note">Local demo data · export before clearing browser storage</span></div>
+            <div class="table-meta"><span id="resultCount">0 records</span><span class="table-meta-note">Local browser data · export before clearing browser storage</span></div>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Customer</th><th>PF number</th><th>Licence</th><th>Validity</th><th>Status</th><th class="align-right">Actions</th></tr></thead>
@@ -195,14 +195,14 @@
   <div class="modal-backdrop" id="modalBackdrop" hidden></div>
 
   <section class="modal register-modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" hidden>
-    <div class="modal-head"><div><div class="eyebrow orange">New record</div><h2 id="registerModalTitle">Register a customer licence.</h2><p>Generate a unique demo code and set the access period.</p></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div>
+    <div class="modal-head"><div><div class="eyebrow orange">New record</div><h2 id="registerModalTitle">Register a customer licence.</h2><p>Generate a unique local code and set the access period.</p></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div>
     <form id="registerForm" class="form-grid">
       <div class="field full"><label for="customerName">USER NAME <span>*</span></label><input id="customerName" name="customerName" required placeholder="e.g. R. Kumar" /></div>
       <div class="field"><label for="pfNumber">PF NUMBER <span>*</span></label><input id="pfNumber" name="pfNumber" required placeholder="e.g. PF-20481" /></div>
       <div class="field"><label for="mobileNumber">MOBILE NUMBER <span>*</span></label><input id="mobileNumber" name="mobileNumber" required type="tel" inputmode="tel" placeholder="e.g. 98765 43210" /></div>
       <div class="field"><label for="licenceType">LICENCE TYPE <span>*</span></label><select id="licenceType" name="licenceType" required><option value="30 days">30 days</option><option value="6 months">6 months</option><option value="1 year">1 year</option><option value="Lifetime">Lifetime</option></select></div>
       <div class="field"><label for="activationDate">ACTIVATION DATE <span>*</span></label><input id="activationDate" name="activationDate" type="date" required /></div>
-      <div class="field"><label for="expiryDate">EXPIRY DATE</label><input id="expiryDate" name="expiryDate" type="date" /><small>Auto-calculated; editable for local demo records.</small></div>
+      <div class="field"><label for="expiryDate">EXPIRY DATE</label><input id="expiryDate" name="expiryDate" type="date" /><small>Auto-calculated; editable for local records.</small></div>
       <div class="form-note full"><span>✦</span><p>Licence codes are generated in the browser for demonstration only. They are not cryptographically secure or enforceable by the Android app.</p></div>
       <div class="modal-actions full"><button class="ghost-button" data-close-modal type="button">Cancel</button><button class="primary-button" type="submit">Create licence <span>→</span></button></div>
     </form>
@@ -227,7 +227,7 @@
   <section class="modal security-modal" id="securityModal" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle" hidden>
     <div class="modal-head"><div><div class="eyebrow orange">Security boundary</div><h2 id="securityModalTitle">What this prototype does — and does not — secure.</h2></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div>
     <div class="security-list">
-      <div class="security-row supported"><span>✓</span><div><strong>Included in this prototype</strong><p>Responsive admin UI, local record management, generated demo codes, status calculations, renewal and revoke flows, printable receipt view and CSV export.</p></div></div>
+      <div class="security-row supported"><span>✓</span><div><strong>Included in this prototype</strong><p>Responsive admin UI, local record management, generated local codes, status calculations, renewal and revoke flows, printable receipt view and CSV export.</p></div></div>
       <div class="security-row required"><span>→</span><div><strong>Required for production</strong><p>Trusted backend storage, admin authentication with role checks, server-side code generation, audit logs, secure revocation lookups and Android API integration.</p></div></div>
       <div class="security-row blocked"><span>×</span><div><strong>Not claimed here</strong><p>One-device activation, permanent PF number locking, secure offline licence enforcement, tamper-proof codes, or a licence state that cannot be altered by a browser user.</p></div></div>
     </div>

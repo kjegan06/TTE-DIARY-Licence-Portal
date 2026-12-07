@@ -199,7 +199,7 @@ function submitRenew(event) {
 }
 function revokeRecord(id) {
   const record = recordById(id); if (!record || statusFor(record) === "revoked") return;
-  if (!window.confirm(`Revoke the demo licence for ${record.customerName}?`)) return;
+  if (!window.confirm(`Revoke the local licence for ${record.customerName}?`)) return;
   record.status = "revoked"; record.createdAt = Date.now(); saveRecords(); renderAll(); closeModals(); showToast(`${record.customerName}'s licence marked revoked`);
 }
 

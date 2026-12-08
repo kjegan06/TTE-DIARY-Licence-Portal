@@ -1,7 +1,9 @@
 const STORAGE_KEY = "tte-diary-licence-records-v1";
 const PAGE_LABELS = { dashboard: "Dashboard", licences: "Licence register", customers: "Customers" };
 const DAY_MS = 24 * 60 * 60 * 1000;
-
+const SUPABASE_URL = "https://uuuxyirpwoeuydwhtwdt.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_6o9VI_2A6L-QZN58ch2xog_25A7FE_g";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const state = {
   records: [],
   currentRecordId: null,

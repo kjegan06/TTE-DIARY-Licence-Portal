@@ -300,3 +300,46 @@ tbody tr:hover { background: #fffaf6; }
   table { min-width: 0; }
   th, td { padding: 8px; }
 }
+#loginScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #f7f5f1;
+  font-family: Arial, sans-serif;
+}
+#loginScreen h2 {
+  color: #c2410c;
+  margin-bottom: 24px;
+}
+#loginForm {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #0001;
+}
+#loginForm input {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+#loginForm button {
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #ea580c;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+#loginError {
+  color: #b91c1c;
+}

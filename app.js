@@ -1116,3 +1116,92 @@ loginForm.addEventListener("submit", async (event) => {
     await verifyAdmin(data.session);
   }
 })();
+
+/* PASSWORD RECOVERY */
+
+const resetPasswordScreen = document.querySelector("#resetPasswordScreen");
+const resetPasswordForm = document.querySelector("#resetPasswordForm");
+const resetPasswordError = document.querySelector("#resetPasswordError");
+const forgotPasswordBtn = document.querySelector("#forgotPasswordBtn");
+
+let passwordRecoveryMode = false;
+
+// Request password reset email
+forgotPasswordBtn.addEventListener("click", async () => {
+  const email = document.querySelector("#adminEmail").value.trim();
+
+  if (!email) {
+    loginError.textContent = "Enter your admin email first.";
+    return;
+  }
+
+  loginError.textContent = "Sending recovery email...";
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://kjegan06.github.io/TTE-DIARY-Licence-Portal/"
+  });
+
+  if (error) {
+    loginError.textContent = error.message;
+    return;
+  }
+
+  loginError.textContent = "Recovery email sent. Check your inbox.";
+});
+
+// Display new-password screen
+function showPasswordRecovery() {
+  passwordRecoveryMode = true;
+  loginScreen.style.display = "none";
+  appShell.style.display = "none";
+  resetPasswordScreen.style.display = "block";
+  resetPasswordError.textContent = "";
+}
+
+// Listen for Supabase recovery link
+db.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    showPasswordRecovery();
+  }
+});
+
+// Save new password
+resetPasswordForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const password = document.querySelector("#newAdminPassword").value;
+  const confirmPassword = document.querySelector("#confirmAdminPassword").value;
+
+  if (password.length < 8) {
+    resetPasswordError.textContent =
+      "Password must contain at least 8 characters.";
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    resetPasswordError.textContent = "Passwords do not match.";
+    return;
+  }
+
+  resetPasswordError.textContent = "Updating password...";
+
+  const { error } = await db.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    resetPasswordError.textContent = error.message;
+    return;
+  }
+
+  await db.auth.signOut();
+
+  resetPasswordForm.reset();
+  resetPasswordScreen.style.display = "none";
+  loginScreen.style.display = "block";
+  appShell.style.display = "none";
+
+  loginError.textContent =
+    "Password updated successfully. Please log in with your new password.";
+});
+

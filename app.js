@@ -23,7 +23,7 @@ const db = window.supabase.createClient(
   }
 );
 
-// Password recovery listener is registered immediately.
+// Password recovery listener.
 let passwordRecoveryMode = false;
 
 db.auth.onAuthStateChange((event) => {
@@ -424,7 +424,8 @@ function renderAll() {
 /* NAVIGATION AND MODALS */
 
 function setView(view) {
-  $ $("[data-view-panel]").forEach((panel) => {
+  // CORRECTED LINE: two dollar signs together.
+  $$("[data-view-panel]").forEach((panel) => {
     panel.classList.toggle("active", panel.dataset.viewPanel === view);
   });
 

@@ -1,23 +1,42 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f97316" />
-  <meta name="description" content="TTE DIARY licence management portal prototype" />
+  <meta name="description" content="TTE DIARY licence management portal" />
   <title>TTE DIARY · Licence Management</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <!-- ADMIN LOGIN -->
   <div id="loginScreen">
-  <h2>TTE DIARY Admin Login</h2>
-  <form id="loginForm">
-    <input id="adminEmail" type="email" placeholder="Admin email" required>
-    <input id="adminPassword" type="password" placeholder="Password" required>
-    <button type="submit">Login</button>
-    <p id="loginError"></p>
-  </form>
+    <h2>TTE DIARY Admin Login</h2>
+    <form id="loginForm">
+      <input id="adminEmail" type="email" placeholder="Admin email" required>
+      <input id="adminPassword" type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <button type="button" id="forgotPasswordBtn">Forgot password?</button>
+      <p id="loginError"></p>
+    </form>
   </div>
+
+  <!-- PASSWORD RECOVERY -->
+  <div id="resetPasswordScreen" style="display:none">
+    <h2>Set a new password</h2>
+    <form id="resetPasswordForm">
+      <input id="newAdminPassword" type="password"
+        minlength="8" placeholder="New password" required>
+      <input id="confirmAdminPassword" type="password"
+        minlength="8" placeholder="Confirm new password" required>
+      <button type="submit">Update password</button>
+      <p id="resetPasswordError"></p>
+    </form>
+  </div>
+
+  <!-- MAIN APPLICATION -->
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
       <div class="brand-lockup">
@@ -30,7 +49,7 @@
 
       <div class="workspace-chip">
         <span class="status-dot"></span>
-        <span>Browser-local workspace</span>
+        <span>Licence management workspace</span>
       </div>
 
       <nav class="nav-list">
@@ -47,18 +66,21 @@
 
       <div class="sidebar-bottom">
         <div class="sidebar-note">
-          <div class="note-kicker">Prototype boundary</div>
-          <p>Records are stored in this browser only. No secure login or backend enforcement is included.</p>
-          <button class="text-button" id="securityNotesBtn" type="button">Read security notes <span>→</span></button>
+          <div class="note-kicker">Administration</div>
+          <p>Manage customer licence records and renewals.</p>
+          <button class="text-button" id="securityNotesBtn" type="button">
+            Read security notes <span>→</span>
+          </button>
         </div>
-        <div class="sidebar-footer">TTE DIARY <span>·</span> v1.0 static</div>
+        <div class="sidebar-footer">TTE DIARY <span>·</span> v1.0</div>
       </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
         <div class="mobile-brand">
-          <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation">☰</button>
+          <button class="icon-button menu-toggle" id="menuToggle"
+            type="button" aria-label="Open navigation">☰</button>
           <div class="brand-mark small" aria-hidden="true"><span>T</span><span>D</span></div>
           <span>TTE DIARY</span>
         </div>
@@ -68,8 +90,9 @@
           <span id="topbarPage">Dashboard</span>
         </div>
         <div class="topbar-actions">
-          <span class="live-pill"><span class="status-dot"></span> Static workspace</span>
-          <button class="avatar" id="profileBtn" type="button" aria-label="Demo administrator profile">AK</button>
+          <span class="live-pill"><span class="status-dot"></span> Connected workspace</span>
+          <button class="avatar" id="profileBtn" type="button"
+            aria-label="Administrator profile">AK</button>
         </div>
       </header>
 
@@ -77,12 +100,13 @@
         <div class="demo-alert">
           <div class="alert-symbol">i</div>
           <div>
-            <strong>GitHub Pages prototype</strong>
-            <span>This is a browser-only demonstration. Data and generated licence codes are local to this device; secure authentication, permanent PF locking, one-device activation, offline enforcement and trusted revocation require a backend plus Android integration.</span>
+            <strong>Licence management</strong>
+            <span>Manage customer records, licence periods, renewals and revocations. Verify database access and security before using real customer records.</span>
           </div>
           <button class="alert-link" id="alertSecurityBtn" type="button">Security notes</button>
         </div>
 
+        <!-- DASHBOARD -->
         <section class="view active" id="dashboardView" data-view-panel="dashboard">
           <div class="page-heading">
             <div>
@@ -90,14 +114,16 @@
               <h1>Licence operations at a glance.</h1>
               <p class="page-lede">Monitor customer access, upcoming expiries and the health of your TTE DIARY licence book.</p>
             </div>
-            <button class="primary-button" id="openRegisterBtn" type="button"><span>＋</span> Register customer</button>
+            <button class="primary-button" id="openRegisterBtn" type="button">
+              <span>＋</span> Register customer
+            </button>
           </div>
 
           <div class="metric-grid" id="metricGrid">
             <article class="metric-card accent-orange">
               <div class="metric-top"><span class="metric-label">Total customers</span><span class="metric-icon">♙</span></div>
               <div class="metric-value" id="totalCustomers">0</div>
-              <div class="metric-foot"><span class="metric-trend positive">↑ <span id="customerTrend">0</span></span> records in this browser</div>
+              <div class="metric-foot"><span class="metric-trend positive">↑ <span id="customerTrend">0</span></span> records</div>
             </article>
             <article class="metric-card accent-ink">
               <div class="metric-top"><span class="metric-label">Active licences</span><span class="metric-icon">✓</span></div>
@@ -138,7 +164,11 @@
                 <span class="panel-date" id="currentDateLabel"></span>
               </div>
               <div class="activity-list" id="activityList"></div>
-              <div class="panel-footer"><button class="text-button" id="viewAllActivity" type="button">Open licence register <span>→</span></button></div>
+              <div class="panel-footer">
+                <button class="text-button" id="viewAllActivity" type="button">
+                  Open licence register <span>→</span>
+                </button>
+              </div>
             </article>
           </div>
 
@@ -146,24 +176,32 @@
             <div class="security-mark">!</div>
             <div class="security-copy">
               <div class="eyebrow">Production readiness</div>
-              <h2>Designed for a secure next step, not a false promise.</h2>
-              <p>The prototype makes administration visible without pretending browser storage is a licensing authority. Move the licence store, admin authentication, revocation checks and device binding to a trusted service before production.</p>
+              <h2>Manage licences securely.</h2>
+              <p>Database permissions, server-side licence validation, audit logs and Android device verification must be tested before production use.</p>
             </div>
             <button class="secondary-button" id="securityPanelBtn" type="button">View boundary notes</button>
           </section>
         </section>
 
+        <!-- LICENCE REGISTER -->
         <section class="view" id="licencesView" data-view-panel="licences">
           <div class="page-heading compact-heading">
             <div>
               <div class="eyebrow orange">Licence register</div>
               <h1>Every customer, one clean view.</h1>
-              <p class="page-lede">Search, review, renew, revoke and export the local demonstration records.</p>
+              <p class="page-lede">Search, review, renew, revoke and export licence records.</p>
             </div>
-            <button class="primary-button" id="openRegisterBtn2" type="button"><span>＋</span> Register customer</button>
+            <button class="primary-button" id="openRegisterBtn2" type="button">
+              <span>＋</span> Register customer
+            </button>
           </div>
+
           <div class="register-toolbar panel">
-            <div class="search-field"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search customer name or PF number" autocomplete="off" /></div>
+            <div class="search-field">
+              <span class="search-icon">⌕</span>
+              <input id="searchInput" type="search"
+                placeholder="Search customer name or PF number" autocomplete="off" />
+            </div>
             <div class="toolbar-actions">
               <select id="statusFilter" class="select-control" aria-label="Filter by status">
                 <option value="all">All statuses</option>
@@ -171,21 +209,41 @@
                 <option value="expired">Expired</option>
                 <option value="revoked">Revoked</option>
               </select>
-              <button class="secondary-button" id="exportCsvBtn" type="button"><span>⇩</span> Export CSV</button>
+              <button class="secondary-button" id="exportCsvBtn" type="button">
+                <span>⇩</span> Export CSV
+              </button>
             </div>
           </div>
+
           <div class="table-panel panel">
-            <div class="table-meta"><span id="resultCount">0 records</span><span class="table-meta-note">Local browser data · export before clearing browser storage</span></div>
+            <div class="table-meta">
+              <span id="resultCount">0 records</span>
+              <span class="table-meta-note">Licence database records</span>
+            </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Customer</th><th>PF number</th><th>Licence</th><th>Validity</th><th>Status</th><th class="align-right">Actions</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>PF number</th>
+                    <th>Licence</th>
+                    <th>Validity</th>
+                    <th>Status</th>
+                    <th class="align-right">Actions</th>
+                  </tr>
+                </thead>
                 <tbody id="licenceTableBody"></tbody>
               </table>
-              <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No matching licences</h3><p>Try a different name, PF number or status filter.</p></div>
+              <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">⌕</div>
+                <h3>No matching licences</h3>
+                <p>Try a different name, PF number or status filter.</p>
+              </div>
             </div>
           </div>
         </section>
 
+        <!-- CUSTOMERS -->
         <section class="view" id="customersView" data-view-panel="customers">
           <div class="page-heading compact-heading">
             <div>
@@ -193,7 +251,9 @@
               <h1>Customer records, without the noise.</h1>
               <p class="page-lede">A simplified view of people connected to a TTE DIARY licence.</p>
             </div>
-            <button class="primary-button" id="openRegisterBtn3" type="button"><span>＋</span> Add customer</button>
+            <button class="primary-button" id="openRegisterBtn3" type="button">
+              <span>＋</span> Add customer
+            </button>
           </div>
           <div class="customer-grid" id="customerGrid"></div>
         </section>
@@ -201,49 +261,153 @@
     </main>
   </div>
 
+  <!-- MODAL BACKDROP -->
   <div class="modal-backdrop" id="modalBackdrop" hidden></div>
 
-  <section class="modal register-modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" hidden>
-    <div class="modal-head"><div><div class="eyebrow orange">New record</div><h2 id="registerModalTitle">Register a customer licence.</h2><p>Generate a unique local code and set the access period.</p></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div>
+  <!-- REGISTER CUSTOMER -->
+  <section class="modal register-modal" id="registerModal"
+    role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" hidden>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow orange">New record</div>
+        <h2 id="registerModalTitle">Register a customer licence.</h2>
+        <p>Generate a unique code and set the access period.</p>
+      </div>
+      <button class="close-button" data-close-modal type="button" aria-label="Close">×</button>
+    </div>
     <form id="registerForm" class="form-grid">
-      <div class="field full"><label for="customerName">USER NAME <span>*</span></label><input id="customerName" name="customerName" required placeholder="e.g. R. Kumar" /></div>
-      <div class="field"><label for="pfNumber">PF NUMBER <span>*</span></label><input id="pfNumber" name="pfNumber" required placeholder="e.g. PF-20481" /></div>
-      <div class="field"><label for="mobileNumber">MOBILE NUMBER <span>*</span></label><input id="mobileNumber" name="mobileNumber" required type="tel" inputmode="tel" placeholder="e.g. 98765 43210" /></div>
-      <div class="field"><label for="licenceType">LICENCE TYPE <span>*</span></label><select id="licenceType" name="licenceType" required><option value="30 days">30 days</option><option value="6 months">6 months</option><option value="1 year">1 year</option><option value="Lifetime">Lifetime</option></select></div>
-      <div class="field"><label for="activationDate">ACTIVATION DATE <span>*</span></label><input id="activationDate" name="activationDate" type="date" required /></div>
-      <div class="field"><label for="expiryDate">EXPIRY DATE</label><input id="expiryDate" name="expiryDate" type="date" /><small>Auto-calculated; editable for local records.</small></div>
-      <div class="form-note full"><span>✦</span><p>Licence codes are generated in the browser for demonstration only. They are not cryptographically secure or enforceable by the Android app.</p></div>
-      <div class="modal-actions full"><button class="ghost-button" data-close-modal type="button">Cancel</button><button class="primary-button" type="submit">Create licence <span>→</span></button></div>
+      <div class="field full">
+        <label for="customerName">USER NAME <span>*</span></label>
+        <input id="customerName" name="customerName" required placeholder="e.g. R. Kumar" />
+      </div>
+      <div class="field">
+        <label for="pfNumber">PF NUMBER <span>*</span></label>
+        <input id="pfNumber" name="pfNumber" required placeholder="e.g. PF-20481" />
+      </div>
+      <div class="field">
+        <label for="mobileNumber">MOBILE NUMBER <span>*</span></label>
+        <input id="mobileNumber" name="mobileNumber" required type="tel"
+          inputmode="tel" placeholder="e.g. 98765 43210" />
+      </div>
+      <div class="field">
+        <label for="licenceType">LICENCE TYPE <span>*</span></label>
+        <select id="licenceType" name="licenceType" required>
+          <option value="30 days">30 days</option>
+          <option value="6 months">6 months</option>
+          <option value="1 year">1 year</option>
+          <option value="Lifetime">Lifetime</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="activationDate">ACTIVATION DATE <span>*</span></label>
+        <input id="activationDate" name="activationDate" type="date" required />
+      </div>
+      <div class="field">
+        <label for="expiryDate">EXPIRY DATE</label>
+        <input id="expiryDate" name="expiryDate" type="date" />
+        <small>Auto-calculated; editable if permitted.</small>
+      </div>
+      <div class="form-note full">
+        <span>✦</span>
+        <p>Licence code generation and enforcement must be validated by the trusted backend and Android app.</p>
+      </div>
+      <div class="modal-actions full">
+        <button class="ghost-button" data-close-modal type="button">Cancel</button>
+        <button class="primary-button" type="submit">Create licence <span>→</span></button>
+      </div>
     </form>
   </section>
 
-  <section class="modal detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
-    <div class="modal-head"><div><div class="eyebrow orange">Licence detail</div><h2 id="detailModalTitle">Customer licence</h2><p id="detailSubtitle"></p></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div>
+  <!-- LICENCE DETAILS -->
+  <section class="modal detail-modal" id="detailModal"
+    role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow orange">Licence detail</div>
+        <h2 id="detailModalTitle">Customer licence</h2>
+        <p id="detailSubtitle"></p>
+      </div>
+      <button class="close-button" data-close-modal type="button" aria-label="Close">×</button>
+    </div>
     <div id="detailBody"></div>
     <div class="modal-actions" id="detailActions"></div>
   </section>
 
-  <section class="modal renew-modal" id="renewModal" role="dialog" aria-modal="true" aria-labelledby="renewModalTitle" hidden>
-    <div class="modal-head"><div><div class="eyebrow orange">Renew licence</div><h2 id="renewModalTitle">Extend access.</h2><p id="renewSubtitle"></p></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div>
+  <!-- RENEW LICENCE -->
+  <section class="modal renew-modal" id="renewModal"
+    role="dialog" aria-modal="true" aria-labelledby="renewModalTitle" hidden>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow orange">Renew licence</div>
+        <h2 id="renewModalTitle">Extend access.</h2>
+        <p id="renewSubtitle"></p>
+      </div>
+      <button class="close-button" data-close-modal type="button" aria-label="Close">×</button>
+    </div>
     <form id="renewForm">
       <input type="hidden" id="renewRecordId" />
-      <div class="field"><label for="renewLicenceType">NEW LICENCE TYPE <span>*</span></label><select id="renewLicenceType" required><option value="30 days">30 days</option><option value="6 months">6 months</option><option value="1 year">1 year</option><option value="Lifetime">Lifetime</option></select></div>
+      <div class="field">
+        <label for="renewLicenceType">NEW LICENCE TYPE <span>*</span></label>
+        <select id="renewLicenceType" required>
+          <option value="30 days">30 days</option>
+          <option value="6 months">6 months</option>
+          <option value="1 year">1 year</option>
+          <option value="Lifetime">Lifetime</option>
+        </select>
+      </div>
       <div class="renew-preview" id="renewPreview"></div>
-      <div class="modal-actions"><button class="ghost-button" data-close-modal type="button">Cancel</button><button class="primary-button" type="submit">Confirm renewal <span>→</span></button></div>
+      <div class="modal-actions">
+        <button class="ghost-button" data-close-modal type="button">Cancel</button>
+        <button class="primary-button" type="submit">Confirm renewal <span>→</span></button>
+      </div>
     </form>
   </section>
 
-  <section class="modal security-modal" id="securityModal" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle" hidden>
-    <div class="modal-head"><div><div class="eyebrow orange">Security boundary</div><h2 id="securityModalTitle">What this prototype does — and does not — secure.</h2></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div>
-    <div class="security-list">
-      <div class="security-row supported"><span>✓</span><div><strong>Included in this prototype</strong><p>Responsive admin UI, local record management, generated local codes, status calculations, renewal and revoke flows, printable receipt view and CSV export.</p></div></div>
-      <div class="security-row required"><span>→</span><div><strong>Required for production</strong><p>Trusted backend storage, admin authentication with role checks, server-side code generation, audit logs, secure revocation lookups and Android API integration.</p></div></div>
-      <div class="security-row blocked"><span>×</span><div><strong>Not claimed here</strong><p>One-device activation, permanent PF number locking, secure offline licence enforcement, tamper-proof codes, or a licence state that cannot be altered by a browser user.</p></div></div>
+  <!-- SECURITY NOTES -->
+  <section class="modal security-modal" id="securityModal"
+    role="dialog" aria-modal="true" aria-labelledby="securityModalTitle" hidden>
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow orange">Security information</div>
+        <h2 id="securityModalTitle">Security and production requirements.</h2>
+      </div>
+      <button class="close-button" data-close-modal type="button" aria-label="Close">×</button>
     </div>
-    <div class="security-callout"><strong>Recommended next step</strong><span>Keep this GitHub Pages front end for administration previews; add a small trusted API before connecting it to the Android app.</span></div>
+    <div class="security-list">
+      <div class="security-row supported">
+        <span>✓</span>
+        <div>
+          <strong>Portal features</strong>
+          <p>Dashboard, customer records, licence management, renewal and revocation interfaces.</p>
+        </div>
+      </div>
+      <div class="security-row required">
+        <span>→</span>
+        <div>
+          <strong>Production requirements</strong>
+          <p>Trusted database storage, admin authentication, role checks, audit logs and Android API integration.</p>
+        </div>
+      </div>
+      <div class="security-row blocked">
+        <span>×</span>
+        <div>
+          <strong>Not yet verified</strong>
+          <p>One-device activation, permanent PF locking, automatic expiry alerts and secure offline licence enforcement.</p>
+        </div>
+      </div>
+    </div>
+    <div class="security-callout">
+      <strong>Important</strong>
+      <span>Test the database and security rules before entering real customer records.</span>
+    </div>
   </section>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><span id="toastMessage">Saved</span></div>
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span id="toastMessage">Saved</span>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>

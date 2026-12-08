@@ -1,4 +1,3 @@
-
 const PAGE_LABELS = {
   dashboard: "Dashboard",
   licences: "Licence register",
@@ -14,6 +13,16 @@ const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+
+// Password recovery listener is registered immediately.
+let passwordRecoveryMode = false;
+
+db.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    passwordRecoveryMode = true;
+    showPasswordRecovery();
+  }
+});
 
 const state = {
   records: [],
@@ -113,7 +122,6 @@ function statusLabel(status) {
 
 function statusBadge(record) {
   const status = statusFor(record);
-
   return `<span class="status-badge ${status}">${statusLabel(status)}</span>`;
 }
 
@@ -129,9 +137,7 @@ async function loadRecords() {
     .select("*")
     .order("created_at", { ascending: false });
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   state.records = (data || []).map((row) => ({
     id: row.id,
@@ -1121,18 +1127,16 @@ loginForm.addEventListener("submit", async (event) => {
     await verifyAdmin(data.session);
   }
 })();
+
 /* PASSWORD RECOVERY */
 
-const resetPasswordScreen = document.querySelector("#resetPasswordScreen");
-const resetPasswordForm = document.querySelector("#resetPasswordForm");
-const resetPasswordError = document.querySelector("#resetPasswordError");
-const forgotPasswordBtn = document.querySelector("#forgotPasswordBtn");
+const resetPasswordScreen = $("#resetPasswordScreen");
+const resetPasswordForm = $("#resetPasswordForm");
+const resetPasswordError = $("#resetPasswordError");
+const forgotPasswordBtn = $("#forgotPasswordBtn");
 
-let passwordRecoveryMode = false;
-
-// Request password reset email
 forgotPasswordBtn.addEventListener("click", async () => {
-  const email = document.querySelector("#adminEmail").value.trim();
+  const email = $("#adminEmail").value.trim();
 
   if (!email) {
     loginError.textContent = "Enter your admin email first.";
@@ -1153,7 +1157,6 @@ forgotPasswordBtn.addEventListener("click", async () => {
   loginError.textContent = "Recovery email sent. Check your inbox.";
 });
 
-// Display new-password screen
 function showPasswordRecovery() {
   passwordRecoveryMode = true;
   loginScreen.style.display = "none";
@@ -1162,19 +1165,13 @@ function showPasswordRecovery() {
   resetPasswordError.textContent = "";
 }
 
-// Listen for Supabase recovery link
-db.auth.onAuthStateChange((event) => {
-  if (event === "PASSWORD_RECOVERY") {
-    showPasswordRecovery();
-  }
-});
+/* SAVE NEW PASSWORD */
 
-// Save new password
 resetPasswordForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const password = document.querySelector("#newAdminPassword").value;
-  const confirmPassword = document.querySelector("#confirmAdminPassword").value;
+  const password = $("#newAdminPassword").value;
+  const confirmPassword = $("#confirmAdminPassword").value;
 
   if (password.length < 8) {
     resetPasswordError.textContent =
@@ -1184,6 +1181,15 @@ resetPasswordForm.addEventListener("submit", async (event) => {
 
   if (password !== confirmPassword) {
     resetPasswordError.textContent = "Passwords do not match.";
+    return;
+  }
+
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    resetPasswordError.textContent =
+      "Recovery session is missing or expired. Request a fresh reset email and open its link in the same browser where you requested it.";
     return;
   }
 
@@ -1208,4 +1214,3 @@ resetPasswordForm.addEventListener("submit", async (event) => {
   loginError.textContent =
     "Password updated successfully. Please log in with your new password.";
 });
-

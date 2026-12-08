@@ -1104,7 +1104,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 /* RESTORE EXISTING LOGIN SESSION */
 
-((async () => {
+(async () => {
   const { data, error } = await db.auth.getSession();
 
   if (error) {
@@ -1121,8 +1121,6 @@ loginForm.addEventListener("submit", async (event) => {
     await verifyAdmin(data.session);
   }
 })();
-})();
-
 /* PASSWORD RECOVERY */
 
 const resetPasswordScreen = document.querySelector("#resetPasswordScreen");

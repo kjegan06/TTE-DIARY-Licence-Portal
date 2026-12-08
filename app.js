@@ -1,3 +1,4 @@
+
 const PAGE_LABELS = {
   dashboard: "Dashboard",
   licences: "Licence register",
@@ -9,9 +10,17 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const SUPABASE_URL = "https://uuuxyirpwoeuydwhtwdt.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_6o9VI_2A6L-QZN58ch2xog_25A7FE_g";
 
+// Supabase client with explicit URL session detection.
 const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
 );
 
 // Password recovery listener is registered immediately.
@@ -415,7 +424,7 @@ function renderAll() {
 /* NAVIGATION AND MODALS */
 
 function setView(view) {
-  $$("[data-view-panel]").forEach((panel) => {
+  $ $("[data-view-panel]").forEach((panel) => {
     panel.classList.toggle("active", panel.dataset.viewPanel === view);
   });
 
